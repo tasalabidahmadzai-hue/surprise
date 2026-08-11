@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Birthday 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #090014;
+    color: white;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -10;
+    background:
+        radial-gradient(circle at 20% 20%, #5d145f 0%, transparent 30%),
+        radial-gradient(circle at 80% 30%, #29105f 0%, transparent 30%),
+        radial-gradient(circle at 50% 90%, #760c4d 0%, transparent 35%),
+        linear-gradient(135deg, #090014, #160021, #05000c);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    z-index: -5;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .15;
+        transform: scale(.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+/* FLOATING HEARTS */
+
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 5;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    animation: floatHeart linear forwards;
+    opacity: .8;
+}
+
+@keyframes floatHeart {
+
+    0% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 900px;
+    animation: heroIn 1.5s ease forwards;
+}
+
+@keyframes heroIn {
+
+    from {
+        opacity: 0;
+        transform:
+            translateY(50px)
+            scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.small-title {
+    font-size: 14px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #ffb8e9;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(70px, 12vw, 150px);
+    line-height: .9;
+
+    background:
+        linear-gradient(
+            90deg,
+            #fff,
+            #ff8bd8,
+            #d78aff,
+            #fff
+        );
+
+    background-size: 300%;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: gradientMove 5s infinite linear;
+
+    filter:
+        drop-shadow(
+            0 0 25px
+            rgba(255, 93, 207, .5)
+        );
+}
+
+@keyframes gradientMove {
+
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 300%;
+    }
+}
+
+.hero h2 {
+    margin-top: 20px;
+    font-size: clamp(25px, 5vw, 48px);
+    font-weight: 600;
+}
+
+.hero p {
+    margin: 20px auto 35px;
+    max-width: 650px;
+    color: #d8c9df;
+    line-height: 1.8;
+}
+
+.btn {
+    border: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4fc7,
+            #8f5cff
+        );
+
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 40px
+        rgba(255, 65, 195, .3);
+
+    transition: .3s;
+}
+
+.btn:hover {
+    transform:
+        translateY(-5px)
+        scale(1.05);
+
+    box-shadow:
+        0 15px 50px
+        rgba(255, 65, 195, .5);
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+/* SECTIONS */
+
+section {
+    min-height: 100vh;
+    padding: 100px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-inner {
+    width: min(1100px, 100%);
+    text-align: center;
+}
+
+.section-title {
+    font-size: clamp(35px, 6vw, 60px);
+    margin-bottom: 20px;
+}
+
+.section-subtitle {
+    color: #c9b6d2;
+    margin-bottom: 60px;
+}
+
+/* =========================
+   CAKE
+========================= */
+
+.cake-section {
+    flex-direction: column;
+}
+
+.cake-area {
+    position: relative;
+    width: 380px;
+    height: 400px;
+    margin: auto;
+}
+
+.cake {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 300px;
+    height: 360px;
+
+    transition: .5s ease;
+}
+
+/* CAKE LAYERS */
+
+.layer {
+    position: absolute;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    border-radius:
+        14px 14px
+        22px 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff8bd3,
+            #d75bce 45%,
+            #a64eea
+        );
+
+    box-shadow:
+        inset 0 -10px 0
+        rgba(0,0,0,.12),
+
+        0 8px 20px
+        rgba(0,0,0,.15);
+
+    transition:
+        margin .8s ease,
+        transform 1.2s
+        cubic-bezier(.2,.8,.2,1);
+}
+
+.layer.bottom {
+    bottom: 30px;
+    width: 290px;
+    height: 78px;
+}
+
+.layer.middle {
+    bottom: 92px;
+    width: 255px;
+    height: 68px;
+}
+
+.layer.top {
+    bottom: 148px;
+    width: 220px;
+    height: 62px;
+}
+
+/* FROSTING */
+
+.icing {
+    position: absolute;
+
+    left: 50%;
+    transform: translateX(-50%);
+
+    bottom: 194px;
+
+    width: 220px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fff,
+            #ffe7f7
+        );
+
+    box-shadow:
+        0 4px 8px
+        rgba(0,0,0,.12);
+
+    z-index: 4;
+
+    transition: .8s ease;
+}
+
+.drip {
+    position: absolute;
+
+    width: 20px;
+    height: 30px;
+
+    background: #ffeafa;
+
+    border-radius:
+        0 0 15px 15px;
+}
+
+.drip:nth-child(1) {
+    left: 35px;
+}
+
+.drip:nth-child(2) {
+    left: 100px;
+    height: 40px;
+}
+
+.drip:nth-child(3) {
+    right: 30px;
+    height: 26px;
+}
+
+/* CANDLE */
+
+.candle {
+    position: absolute;
+
+    bottom: 212px;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 15px;
+    height: 65px;
+
+    border-radius: 5px;
+
+    z-index: 10;
+
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #fff,
+            #fff 8px,
+            #ff5cbf 8px,
+            #ff5cbf 16px
+        );
+}
+
+/* FLAME */
+
+.flame {
+    position: absolute;
+
+    width: 23px;
+    height: 34px;
+
+    top: -30px;
+    left: -4px;
+
+    background:
+        radial-gradient(
+            circle at 40% 60%,
+            #fff 0 15%,
+            #ffd43b 30%,
+            #ff8c00 65%,
+            transparent 70%
+        );
+
+    border-radius:
+        50% 50% 50% 10%;
+
+    transform: rotate(45deg);
+
+    filter:
+        drop-shadow(
+            0 0 12px
+            #ff9d00
+        );
+
+    animation:
+        realisticFlame .12s infinite alternate;
+}
+
+@keyframes realisticFlame {
+
+    from {
+        transform:
+            rotate(43deg)
+            scale(1);
+    }
+
+    to {
+        transform:
+            rotate(48deg)
+            scale(1.08);
+    }
+}
+
+/* =========================
+   REALISTIC KNIFE
+========================= */
+
+.knife {
+    position: absolute;
+
+    left: 50%;
+    top: -80px;
+
+    width: 90px;
+    height: 25px;
+
+    transform:
+        translateX(-10%)
+        rotate(-35deg);
+
+    transform-origin: right center;
+
+    opacity: 0;
+
+    z-index: 30;
+
+    transition:
+        top 1.1s
+        cubic-bezier(.4,0,.2,1),
+
+        transform 1.1s
+        cubic-bezier(.4,0,.2,1),
+
+        opacity .2s;
+}
+
+/* METAL BLADE */
+
+.knife-blade {
+    position: absolute;
+
+    right: 0;
+    top: 3px;
+
+    width: 68px;
+    height: 18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #ffffff,
+            #cbd1d8 45%,
+            #858d98
+        );
+
+    clip-path:
+        polygon(
+            0 0,
+            100% 0,
+            86% 100%,
+            0 100%
+        );
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 2px 4px
+        rgba(0,0,0,.4),
+
+        inset 0 1px 1px
+        white;
+}
+
+/* HANDLE */
+
+.knife-handle {
+    position: absolute;
+
+    left: 0;
+    top: 0;
+
+    width: 30px;
+    height: 25px;
+
+    border-radius:
+        6px 2px
+        2px 6px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #171717,
+            #343434,
+            #111
+        );
+
+    box-shadow:
+        0 3px 7px
+        rgba(0,0,0,.5);
+}
+
+/* CUT LINE */
+
+.cake-slice {
+    position: absolute;
+
+    width: 4px;
+    height: 185px;
+
+    left: 50%;
+    bottom: 35px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.9),
+            rgba(255,255,255,.25)
+        );
+
+    transform:
+        translateX(-50%)
+        scaleY(0);
+
+    transform-origin: top;
+
+    opacity: 0;
+
+    z-index: 20;
+
+    box-shadow:
+        0 0 8px
+        rgba(255,255,255,.8);
+
+    transition:
+        transform .45s ease,
+        opacity .2s;
+}
+
+/* CUTTING STATE */
+
+.cutting .knife {
+    opacity: 1;
+
+    top: 115px;
+
+    transform:
+        translateX(-10%)
+        rotate(0deg);
+}
+
+.cutting .cake-slice {
+    opacity: 1;
+
+    transform:
+        translateX(-50%)
+        scaleY(1);
+}
+
+/* CAKE REACTION */
+
+.cutting .cake {
+    animation:
+        cakeWobble .8s ease;
+}
+
+.cutting .layer.top {
+    margin-left: -7px;
+}
+
+.cutting .layer.middle {
+    margin-left: -8px;
+}
+
+.cutting .layer.bottom {
+    margin-left: -10px;
+}
+
+.cutting .icing {
+    margin-left: -7px;
+}
+
+/* CANDLE BLOWS OUT */
+
+.cutting .flame {
+    animation:
+        blowOut .7s forwards;
+}
+
+@keyframes blowOut {
+
+    0% {
+        opacity: 1;
+        transform:
+            rotate(45deg)
+            scale(1);
+    }
+
+    60% {
+        opacity: .5;
+
+        transform:
+            translateX(12px)
+            rotate(60deg)
+            scale(.7);
+    }
+
+    100% {
+        opacity: 0;
+
+        transform:
+            translateX(25px)
+            rotate(70deg)
+            scale(0);
+    }
+}
+
+@keyframes cakeWobble {
+
+    0% {
+        transform:
+            translateX(-50%)
+            rotate(0);
+    }
+
+    25% {
+        transform:
+            translateX(-50%)
+            rotate(-1deg);
+    }
+
+    50% {
+        transform:
+            translateX(-50%)
+            rotate(1deg);
+    }
+
+    75% {
+        transform:
+            translateX(-50%)
+            rotate(-.5deg);
+    }
+
+    100% {
+        transform:
+            translateX(-50%)
+            rotate(0);
+    }
+}
+
+/* PLATE */
+
+.plate {
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    width: 330px;
+    height: 28px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(
+            #eee,
+            #aaa
+        );
+
+    box-shadow:
+        0 8px 20px
+        rgba(0,0,0,.5);
+
+    z-index: 1;
+}
+
+/* CAKE MESSAGE */
+
+.cut-message {
+    margin-top: 25px;
+
+    color: #ff9fdd;
+
+    font-size: 18px;
+
+    opacity: 0;
+
+    transform:
+        translateY(20px);
+
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.cutting .cut-message {
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+/* =========================
+   SURPRISE CARDS
+========================= */
+
+.cards {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.card {
+    padding: 40px 25px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    background:
+        rgba(255,255,255,.06);
+
+    backdrop-filter:
+        blur(15px);
+
+    border-radius: 25px;
+
+    transition: .4s;
+
+    cursor: pointer;
+}
+
+.card:hover {
+    transform:
+        translateY(-12px);
+
+    background:
+        rgba(255,255,255,.1);
+
+    box-shadow:
+        0 20px 50px
+        rgba(255,50,200,.15);
+}
+
+.card-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #cfc1d5;
+    line-height: 1.7;
+}
+
+/* SURPRISE BOX */
+
+.surprise-box {
+    max-width: 750px;
+    margin: auto;
+
+    padding: 50px 35px;
+
+    border-radius: 30px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    background:
+        rgba(255,255,255,.06);
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 20px 70px
+        rgba(0,0,0,.3);
+}
+
+.surprise-message {
+    min-height: 90px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size:
+        clamp(20px, 4vw, 32px);
+
+    color: #ffd8f3;
+
+    margin-bottom: 30px;
+
+    transition: opacity .3s ease;
+}
+
+/* FINAL */
+
+.final {
+    text-align: center;
+    min-height: 80vh;
+}
+
+.final h2 {
+    font-family:
+        'Great Vibes',
+        cursive;
+
+    font-size:
+        clamp(65px, 12vw, 130px);
+
+    color: #ff8bd8;
+
+    text-shadow:
+        0 0 30px
+        rgba(255,70,190,.6);
+}
+
+.final p {
+    max-width: 700px;
+    margin: 25px auto;
+
+    color: #d8c7df;
+
+    line-height: 1.9;
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+
+    width: 10px;
+    height: 15px;
+
+    top: -30px;
+
+    z-index: 999;
+
+    animation:
+        confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 750px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .cake-area {
+        transform: scale(.85);
+    }
+
+    section {
+        padding: 80px 18px;
+    }
+}
+
+@media(max-width: 450px) {
+
+    .cake-area {
+        transform: scale(.72);
+        margin-left: -15px;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="hearts" id="hearts"></div>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="small-title">
+            A Special Celebration ✨
+        </div>
+
+        <h1>
+            Happy Birthday
+        </h1>
+
+        <h2>
+            Safa Jan 💖
+        </h2>
+
+        <p>
+            Today isn't just another day...
+            it's the day the world became a little brighter
+            because <b>you</b> were born. 🌸
+        </p>
+
+        <button
+            class="btn"
+            onclick="startCelebration()">
+
+            ✨ Start The Celebration
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CAKE SECTION
+========================= -->
+
+<section class="cake-section">
+
+    <div class="section-inner">
+
+        <h2 class="section-title">
+            Make A Wish 🎂
+        </h2>
+
+        <p class="section-subtitle">
+            Close your eyes, make a wish...
+            and cut your birthday cake. ✨
+        </p>
+
+
+        <div
+            class="cake-area"
+            id="cakeArea">
+
+            <div class="cake">
+
+                <div class="layer bottom"></div>
+
+                <div class="layer middle"></div>
+
+                <div class="layer top"></div>
+
+
+                <div class="icing">
+
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+                    <div class="drip"></div>
+
+                </div>
+
+
+                <div class="candle">
+
+                    <div class="flame"></div>
+
+                </div>
+
+
+                <!-- REAL KNIFE -->
+
+                <div
+                    class="knife"
+                    id="knife">
+
+                    <div
+                        class="knife-handle">
+                    </div>
+
+                    <div
+                        class="knife-blade">
+                    </div>
+
+                </div>
+
+
+                <!-- CUT LINE -->
+
+                <div
+                    class="cake-slice">
+                </div>
+
+
+                <div class="plate"></div>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn"
+            id="cutButton"
+            onclick="cutCake()">
+
+            🔪 Cut The Cake
+
+        </button>
+
+
+        <p
+            class="cut-message"
+            id="cutMessage">
+
+            🎂 Happy Birthday Safa Jan!
+            Make a beautiful wish... ✨
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     SURPRISE CARDS
+========================= -->
+
+<section>
+
+    <div class="section-inner">
+
+        <h2 class="section-title">
+            Little Surprises 💝
+        </h2>
+
+        <p class="section-subtitle">
+            Click the cards to reveal something special.
+        </p>
+
+
+        <div class="cards">
+
+
+            <div
+                class="card"
+                onclick="revealMessage(this, 0)">
+
+                <div class="card-icon">
+                    💌
+                </div>
+
+                <h3>
+                    Secret Message
+                </h3>
+
+                <p>
+                    Tap to reveal...
+                </p>
+
+            </div>
+
+
+            <div
+                class="card"
+                onclick="revealMessage(this, 1)">
+
+                <div class="card-icon">
+                    🌸
+                </div>
+
+                <h3>
+                    A Wish For You
+                </h3>
+
+                <p>
+                    Tap to reveal...
+                </p>
+
+            </div>
+
+
+            <div
+                class="card"
+                onclick="revealMessage(this, 2)">
+
+                <div class="card-icon">
+                    ✨
+                </div>
+
+                <h3>
+                    One More Surprise
+                </h3>
+
+                <p>
+                    Tap to reveal...
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     MESSAGE SECTION
+========================= -->
+
+<section>
+
+    <div class="section-inner">
+
+        <h2 class="section-title">
+            A Message Just For You 💖
+        </h2>
+
+
+        <div class="surprise-box">
+
+            <div
+                class="surprise-message"
+                id="message">
+
+                Click the button
+                to reveal your surprise...
+
+            </div>
+
+
+            <button
+                class="btn"
+                onclick="nextMessage()">
+
+                🎁 Open Surprise
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final">
+
+    <div class="section-inner">
+
+        <div class="small-title">
+            Once Again...
+        </div>
+
+
+        <h2>
+            Happy Birthday
+            <br>
+            Safa Jan 💕
+        </h2>
+
+
+        <p>
+            May your smile always be brighter than the stars,
+            your heart always be surrounded by love,
+            and every new year of your life bring you
+            beautiful memories, happiness and endless reasons
+            to smile.
+        </p>
+
+
+        <button
+            class="btn"
+            onclick="finalCelebration()">
+
+            🎉 One Last Surprise
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   STARS
+========================= */
+
+const stars =
+    document.getElementById("stars");
+
+for(let i = 0; i < 150; i++){
+
+    const star =
+        document.createElement("div");
+
+    star.className = "star";
+
+    star.style.left =
+        Math.random() * 100 + "%";
+
+    star.style.top =
+        Math.random() * 100 + "%";
+
+    star.style.animationDelay =
+        Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className = "heart";
+
+    const symbols = [
+        "💖",
+        "💕",
+        "💗",
+        "💓",
+        "💞",
+        "✨",
+        "🌸"
+    ];
+
+    heart.innerHTML =
+        symbols[
+            Math.floor(
+                Math.random() *
+                symbols.length
+            )
+        ];
+
+    heart.style.left =
+        Math.random() * 100 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random() * 25) + "px";
+
+    heart.style.animationDuration =
+        (5 + Math.random() * 5) + "s";
+
+    document
+        .getElementById("hearts")
+        .appendChild(heart);
+
+    setTimeout(
+        () => heart.remove(),
+        10000
+    );
+}
+
+setInterval(createHeart, 700);
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+function confetti(){
+
+    const colors = [
+        "#ff4fc7",
+        "#9b5cff",
+        "#ffd166",
+        "#06d6a0",
+        "#ffffff",
+        "#ff7eb6"
+    ];
+
+    for(let i = 0; i < 120; i++){
+
+        const piece =
+            document.createElement("div");
+
+        piece.className =
+            "confetti";
+
+        piece.style.left =
+            Math.random() * 100 + "%";
+
+        piece.style.background =
+            colors[
+                Math.floor(
+                    Math.random() *
+                    colors.length
+                )
+            ];
+
+        piece.style.animationDelay =
+            Math.random() * 1.5 + "s";
+
+        piece.style.transform =
+            `rotate(${Math.random() * 360}deg)`;
+
+        document.body.appendChild(piece);
+
+        setTimeout(
+            () => piece.remove(),
+            5000
+        );
+    }
+}
+
+
+/* =========================
+   START CELEBRATION
+========================= */
+
+function startCelebration(){
+
+    confetti();
+
+    document
+        .querySelector(".cake-section")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+    for(let i = 0; i < 20; i++){
+
+        setTimeout(
+            createHeart,
+            i * 100
+        );
+    }
+}
+
+
+/* =========================
+   REALISTIC CAKE CUT
+========================= */
+
+function cutCake(){
+
+    const cake =
+        document.getElementById(
+            "cakeArea"
+        );
+
+    const button =
+        document.getElementById(
+            "cutButton"
+        );
+
+    const message =
+        document.getElementById(
+            "cutMessage"
+        );
+
+
+    if(
+        cake.classList.contains(
+            "cutting"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    /* Start cutting */
+
+    cake.classList.add(
+        "cutting"
+    );
+
+
+    button.disabled = true;
+
+    button.innerHTML =
+        "🔪 Cutting the cake...";
+
+
+    /* Knife reaches cake */
+
+    setTimeout(() => {
+
+        message.innerHTML =
+            "🎂 The cake is cut! " +
+            "Happy Birthday Safa Jan! 💖";
+
+        confetti();
+
+    }, 1200);
+
+
+    /* Finished */
+
+    setTimeout(() => {
+
+        button.innerHTML =
+            "💖 Cake Cut For Safa Jan";
+
+        for(let i = 0; i < 20; i++){
+
+            setTimeout(
+                createHeart,
+                i * 80
+            );
+
+        }
+
+    }, 1800);
+}
+
+
+/* =========================
+   SURPRISE CARDS
+========================= */
+
+const cardMessages = [
+
+    "You deserve all the happiness in the world. Never forget how special you are. 💕",
+
+    "My wish for you is simple: may every dream in your heart find its way into reality. 🌸✨",
+
+    "If today is beautiful, it's because someone as wonderful as you is celebrating another year. 🎀"
+
+];
+
+
+function revealMessage(
+    card,
+    index
+){
+
+    card.querySelector("p")
+        .innerHTML =
+        cardMessages[index];
+
+
+    card.style.transform =
+        "translateY(-12px) scale(1.03)";
+
+
+    confetti();
+
+
+    setTimeout(() => {
+
+        card.style.transform = "";
+
+    }, 500);
+}
+
+
+/* =========================
+   SURPRISE MESSAGES
+========================= */
+
+const messages = [
+
+    "🌸 baby, may your life always be filled with beautiful moments.",
+
+    "💖 You deserve every beautiful thing life has to offer.",
+
+    "✨ May this new chapter bring you more happiness than you ever imagined.",
+
+    "🎀 Keep smiling, keep dreaming, and keep being wonderfully YOU.",
+
+    "🥳 Today belongs to you — enjoy every single second!",
+
+    "💫 Your best days are still ahead of you.",
+
+    "💕 Happy Birthday to someone truly unforgettable!",
+
+    "🎂 And remember... you can always have another slice of cake!"
+];
+
+
+let messageIndex = 0;
+
+
+function nextMessage(){
+
+    const box =
+        document.getElementById(
+            "message"
+        );
+
+
+    box.style.opacity = 0;
+
+
+    setTimeout(() => {
+
+        box.innerHTML =
+            messages[
+                messageIndex
+            ];
+
+        box.style.opacity = 1;
+
+
+        messageIndex++;
+
+
+        if(
+            messageIndex >=
+            messages.length
+        ){
+
+            messageIndex = 0;
+
+        }
+
+    }, 300);
+
+
+    confetti();
+}
+
+
+/* =========================
+   FINAL SURPRISE
+========================= */
+
+function finalCelebration(){
+
+    confetti();
+
+
+    for(let i = 0; i < 40; i++){
+
+        setTimeout(
+            createHeart,
+            i * 80
+        );
+
+    }
+
+
+    setTimeout(() => {
+
+        alert(
+            "🎉 HAPPY BIRTHDAY SAFA JAN! 🎂💖\n\n" +
+            "May your day be magical,\n" +
+            "your smile be endless,\n" +
+            "and your year be unforgettable! ✨"
+        );
+
+    }, 700);
+}
+
+</script>
+
+</body>
+</html>
